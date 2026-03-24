@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.control.cell.PropertyValueFactory?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="15" xmlns:fx="http://javafx.com/fxml" fx:controller="com.pos.ui.desktop.InventoryController" stylesheets="@main.css" styleClass="content-pane">
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+
+    <Label text="Inventory Management" style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
+    
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <VBox spacing="5">
+            <Label text="Barcode:"/>
+            <TextField fx:id="barcodeField" promptText="Scan/Enter barcode" prefWidth="120"/>
+        </VBox>
+        <VBox spacing="5">
+            <Label text="Product Name:"/>
+            <TextField fx:id="nameField" promptText="Enter product name" prefWidth="200"/>
+        </VBox>
+        <VBox spacing="5">
+            <Label text="Price ($):"/>
+            <TextField fx:id="priceField" promptText="0.00" prefWidth="80"/>
+        </VBox>
+        <VBox spacing="5">
+            <Label text="Initial Stock:"/>
+            <TextField fx:id="stockField" promptText="0" prefWidth="80"/>
+        </VBox>
+        <VBox spacing="5">
+            <Label text=""/>
+            <Button text="Save Product" onAction="#handleSaveProduct" styleClass="button-primary"/>
+        </VBox>
+    </HBox>
+    
+    <Label fx:id="statusLabel" textFill="#e74c3c"/>
+
+    <TableView fx:id="productTable" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="idCol" text="ID" prefWidth="50">
+                <cellValueFactory><PropertyValueFactory property="id"/></cellValueFactory>
+            </TableColumn>
+            <TableColumn fx:id="barcodeCol" text="Barcode" prefWidth="150">
+                <cellValueFactory><PropertyValueFactory property="barcode"/></cellValueFactory>
+            </TableColumn>
+            <TableColumn fx:id="nameCol" text="Name" prefWidth="250">
+                <cellValueFactory><PropertyValueFactory property="name"/></cellValueFactory>
+            </TableColumn>
+            <TableColumn fx:id="priceCol" text="Price ($)" prefWidth="100">
+                <cellValueFactory><PropertyValueFactory property="price"/></cellValueFactory>
+            </TableColumn>
+            <TableColumn fx:id="stockCol" text="Stock Qty" prefWidth="100">
+                <cellValueFactory><PropertyValueFactory property="stockQuantity"/></cellValueFactory>
+            </TableColumn>
+            <TableColumn fx:id="expiryCol" text="Expiry Date" prefWidth="120">
+                <cellValueFactory><PropertyValueFactory property="expiryDate"/></cellValueFactory>
+            </TableColumn>
+        </columns>
+    </TableView>
+
+    <HBox alignment="CENTER_RIGHT" spacing="10">
+        <Button text="Delete Selected" onAction="#handleDelete" styleClass="button-danger"/>
+    </HBox>
+</VBox>

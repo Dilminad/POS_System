@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.control.cell.PropertyValueFactory?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml" fx:controller="com.pos.ui.desktop.ReportsController" stylesheets="@main.css" styleClass="content-pane">
+    <left>
+        <VBox spacing="10" style="-fx-background-color: #ecf0f1; -fx-padding: 10;">
+            <Label text="Report Types" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-padding: 0 0 10 0;"/>
+            <ListView fx:id="reportMenu" prefWidth="220" VBox.vgrow="ALWAYS" style="-fx-background-color: transparent; -fx-border-color: transparent; -fx-font-size: 14px;"/>
+        </VBox>
+    </left>
+    
+    <center>
+        <VBox spacing="20" style="-fx-padding: 20;">
+            <HBox alignment="CENTER_LEFT" spacing="20">
+                <Label fx:id="reportTitleLabel" text="Sales Report" style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
+                <Region HBox.hgrow="ALWAYS" />
+                <Button text="Export CSV" styleClass="button-primary"/>
+                <Button text="Refresh Data" onAction="#handleRefresh" styleClass="button-primary"/>
+            </HBox>
+            
+            <HBox spacing="20" alignment="CENTER_LEFT" style="-fx-background-color: #f7f9fc; -fx-padding: 15; -fx-background-radius: 8px;">
+                <Label fx:id="summaryLabel1" text="Total: $0.00" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #2ecc71;"/>
+                <Region HBox.hgrow="ALWAYS" />
+                <Label fx:id="summaryLabel2" text="" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #7f8c8d;"/>
+            </HBox>
+
+            <StackPane fx:id="reportContentArea" VBox.vgrow="ALWAYS">
+                <!-- Data Tables dynamically injected here -->
+            </StackPane>
+        </VBox>
+    </center>
+</BorderPane>

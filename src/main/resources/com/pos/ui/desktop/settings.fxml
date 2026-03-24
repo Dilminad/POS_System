@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="20" alignment="TOP_CENTER" xmlns:fx="http://javafx.com/fxml" fx:controller="com.pos.ui.desktop.SettingsController" stylesheets="@main.css">
+    <padding>
+        <Insets top="30" right="40" bottom="30" left="40"/>
+    </padding>
+
+    <Label text="System Configuration" style="-fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+    <Label text="Modify core store metadata and tax information." style="-fx-font-size: 14px; -fx-text-fill: #7f8c8d;"/>
+    
+    <VBox spacing="15" maxWidth="400" styleClass="content-pane" style="-fx-padding: 30px;">
+        <VBox spacing="5">
+            <Label text="Store Name" style="-fx-font-weight: bold;"/>
+            <TextField fx:id="storeNameField" promptText="e.g. SuperMart Inc." />
+        </VBox>
+        
+        <VBox spacing="5">
+            <Label text="Tax Rate (%)" style="-fx-font-weight: bold;"/>
+            <TextField fx:id="taxRateField" promptText="e.g. 7.5" />
+        </VBox>
+        
+        <VBox spacing="5">
+            <Label text="Receipt Footer Text" style="-fx-font-weight: bold;"/>
+            <TextField fx:id="receiptFooterField" promptText="e.g. Thank you for your purchase!" />
+        </VBox>
+        
+        <Region prefHeight="10" />
+        
+        <Button text="Save Configuration" onAction="#handleSaveSettings" maxWidth="Infinity" styleClass="button-primary"/>
+        <Label fx:id="statusLabel" alignment="CENTER" maxWidth="Infinity" />
+    </VBox>
+</VBox>

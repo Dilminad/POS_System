@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml" fx:controller="com.pos.ui.desktop.DashboardController" stylesheets="@main.css">
+    
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="20" styleClass="header-bar">
+            <!-- Store Name -->
+            <Label fx:id="storeNameLabel" text="Company" styleClass="header-title"/>
+            
+            <Region HBox.hgrow="ALWAYS" />
+            
+            <!-- Global Search -->
+            <TextField fx:id="globalSearchField" promptText="Search everything..." prefWidth="350" styleClass="search-input" onAction="#handleGlobalSearch" />
+            
+            <Region HBox.hgrow="ALWAYS" />
+            
+            <!-- User Profile Hub -->
+            <HBox alignment="CENTER" spacing="15">
+                <Button text="🔔" styleClass="icon-button" style="-fx-font-size: 16px;" />
+                <VBox alignment="CENTER_RIGHT" spacing="0">
+                    <Label fx:id="currentUserLabel" text="User" styleClass="user-name"/>
+                    <Label fx:id="currentUserRoleLabel" text="Role" styleClass="user-role"/>
+                </VBox>
+                <Label text="👤" styleClass="user-avatar" style="-fx-background-color: transparent;" />
+            </HBox>
+        </HBox>
+    </top>
+
+    <left>
+        <VBox spacing="5" styleClass="sidebar" prefWidth="250">
+            <padding>
+                <Insets top="20" right="10" bottom="20" left="10"/>
+            </padding>
+            
+            <Label text="CORE SALES" styleClass="sidebar-section-header"/>
+            <Button fx:id="posButton" text="🛒  POS Terminal" onAction="#opentPOS" maxWidth="Infinity" styleClass="sidebar-button"/>
+            
+            <Label text="STORE MANAGEMENT" styleClass="sidebar-section-header"/>
+            <Button fx:id="inventoryButton" text="📦  Inventory" onAction="#openInventory" maxWidth="Infinity" styleClass="sidebar-button"/>
+            <Button fx:id="promotionsButton" text="🎁  Promos &amp; Coupons" onAction="#openPromotions" maxWidth="Infinity" styleClass="sidebar-button"/>
+            
+            <Label text="ANALYTICS" styleClass="sidebar-section-header"/>
+            <Button fx:id="reportsButton" text="📊  Business Reports" onAction="#openReports" maxWidth="Infinity" styleClass="sidebar-button"/>
+            
+            <Label text="ADMINISTRATION" styleClass="sidebar-section-header"/>
+            <Button fx:id="usersButton" text="👥  Staff &amp; Users" onAction="#openUsers" maxWidth="Infinity" styleClass="sidebar-button"/>
+            <Button fx:id="rolesButton" text="🔑  Roles &amp; Permissions" onAction="#openRoles" maxWidth="Infinity" styleClass="sidebar-button"/>
+            <Button fx:id="settingsButton" text="⚙️  System Settings" onAction="#openSettings" maxWidth="Infinity" styleClass="sidebar-button"/>
+            
+            <Region VBox.vgrow="ALWAYS" />
+            <Button text="🚪  Sign Out" onAction="#handleLogout" maxWidth="Infinity" styleClass="sidebar-button, logout-button"/>
+        </VBox>
+    </left>
+    
+    <center>
+        <StackPane fx:id="contentArea" styleClass="main-content-area">
+            <VBox alignment="CENTER" spacing="15" styleClass="welcome-pane" maxWidth="500" maxHeight="250">
+                <Label text="Welcome to Workspace" styleClass="welcome-title"/>
+                <Label text="Select a module from the sidebar to begin managing your enterprise." styleClass="welcome-subtitle"/>
+            </VBox>
+        </StackPane>
+    </center>
+
+</BorderPane>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox spacing="20" styleClass="content-pane" xmlns:fx="http://javafx.com/fxml" fx:controller="com.pos.ui.desktop.PromotionsController">
+    <!-- Header Area -->
+    <HBox alignment="CENTER_LEFT" spacing="20">
+        <VBox>
+            <Label text="Promotions &amp; Coupons" styleClass="welcome-title"/>
+            <Label text="Manage discount codes, gift cards, and automated promotional campaigns." styleClass="welcome-subtitle"/>
+        </VBox>
+        <Region HBox.hgrow="ALWAYS" />
+        <Button text="+ Create Promotion" styleClass="button-primary" onAction="#handleCreatePromotion"/>
+    </HBox>
+    
+    <Separator style="-fx-padding: 10px 0;"/>
+    
+    <!-- Table Area -->
+    <TableView fx:id="promotionsTable" VBox.vgrow="ALWAYS" styleClass="table-view">
+        <columns>
+            <TableColumn fx:id="codeCol" text="Promo Code" prefWidth="250" />
+            <TableColumn fx:id="discountCol" text="Discount %" prefWidth="150" />
+            <TableColumn fx:id="validUntilCol" text="Valid Until" prefWidth="200" />
+            <TableColumn fx:id="statusCol" text="Status" prefWidth="150" />
+        </columns>
+    </TableView>
+
+    <HBox spacing="15" alignment="CENTER_RIGHT">
+        <Button text="Deactivate Selected" styleClass="button-danger" onAction="#handleDeactivate"/>
+    </HBox>
+</VBox>
